@@ -8,9 +8,9 @@ export function Sidebar() {
   const { history, loadSession } = useAuditStore();
 
   return (
-    <aside className="w-80 h-[calc(100vh-4rem)] border-r border-white/20 bg-white/30 backdrop-blur-md flex flex-col p-4 overflow-y-auto">
+    <aside className="w-80 h-[calc(100vh-4rem)] border-r border-white/40 bg-white/60 backdrop-blur-xl flex flex-col p-4 overflow-y-auto shadow-[4px_0_24px_rgba(0,0,0,0.02)]">
       <div className="flex items-center gap-2 mb-6 px-2">
-        <Clock className="text-blue-600" size={20} />
+        <Clock className="text-cyan-600 drop-shadow-sm" size={20} />
         <h2 className="text-sm font-bold uppercase tracking-wider text-gray-800">Audit Session Log</h2>
       </div>
 
@@ -31,9 +31,9 @@ export function Sidebar() {
               <motion.button
                 key={session.id || index}
                 onClick={() => loadSession(session)}
-                className="flex flex-col p-3 rounded-xl bg-white/40 hover:bg-white/70 border border-white/30 hover:border-blue-200 transition-all text-left group shadow-sm gap-2"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
+                className="flex flex-col p-3 rounded-xl bg-white/70 hover:bg-white border border-white/50 hover:border-cyan-300 transition-all text-left group shadow-sm hover:shadow-md gap-2"
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
               >
                 <div className="flex items-center justify-between w-full">
                   <div className="flex items-center gap-2 overflow-hidden">

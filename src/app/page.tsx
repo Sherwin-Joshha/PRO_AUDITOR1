@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAuditStore } from '@/store/useAuditStore';
-import { Save, Plus, Sparkles, ChevronDown, AlignLeft, List, Target, Send } from 'lucide-react';
+import { Save, Plus, Sparkles, ChevronDown, AlignLeft, List, Target, Send, Cpu } from 'lucide-react';
 import { ResultCard } from '@/components/ResultCard';
 import { ErrorCard } from '@/components/ErrorCard';
 
@@ -112,7 +112,7 @@ export default function Home() {
 
   return (
     <motion.div 
-      initial={{ opacity: 0, y: 10 }}
+      initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4 }}
       className="flex flex-col h-full max-w-5xl mx-auto w-full gap-6 pb-24"
@@ -126,9 +126,9 @@ export default function Home() {
         <div className="flex gap-3">
           <motion.button
             onClick={() => { setActiveAuditText(''); setActiveResult(null); setErrorState(null); }}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white text-gray-700 font-semibold border border-gray-200 shadow-sm hover:bg-gray-50 hover:border-gray-300 transition-colors"
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
+            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/80 backdrop-blur-sm text-gray-700 font-semibold border border-gray-200 shadow-sm hover:bg-white hover:border-gray-300 transition-colors"
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.97 }}
           >
             <Plus size={18} />
             New
@@ -136,9 +136,9 @@ export default function Home() {
           
           <motion.button
             onClick={handleSave}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white text-gray-700 font-semibold border border-gray-200 shadow-sm hover:bg-gray-50 transition-colors"
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
+            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/80 backdrop-blur-sm text-gray-700 font-semibold border border-gray-200 shadow-sm hover:bg-white transition-colors"
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.97 }}
           >
             <Save size={18} />
             Save Draft
@@ -147,9 +147,9 @@ export default function Home() {
           <motion.button
             onClick={() => handleProcess(false)}
             disabled={isLoading || !activeAuditText.trim()}
-            className="relative flex items-center gap-2 px-6 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold shadow-md shadow-blue-500/20 hover:shadow-blue-500/40 transition-all disabled:opacity-70 disabled:cursor-not-allowed overflow-hidden"
-            whileHover={!isLoading && activeAuditText.trim() ? { scale: 1.02 } : {}}
-            whileTap={!isLoading && activeAuditText.trim() ? { scale: 0.98 } : {}}
+            className="relative flex items-center gap-2 px-6 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold shadow-lg shadow-cyan-500/30 hover:shadow-cyan-500/50 transition-all disabled:opacity-70 disabled:cursor-not-allowed overflow-hidden border border-cyan-400/30"
+            whileHover={!isLoading && activeAuditText.trim() ? { scale: 1.03 } : {}}
+            whileTap={!isLoading && activeAuditText.trim() ? { scale: 0.97 } : {}}
           >
             <AnimatePresence mode="wait">
               {isLoading ? (
@@ -160,7 +160,13 @@ export default function Home() {
                   exit={{ opacity: 0, scale: 0.8 }}
                   className="flex items-center gap-2"
                 >
-                  <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                  <div className="relative w-4 h-5 bg-white/20 rounded overflow-hidden">
+                    <motion.div 
+                      className="absolute inset-x-0 h-0.5 bg-cyan-300 shadow-[0_0_8px_2px_rgba(103,232,249,0.8)]"
+                      animate={{ top: ["0%", "100%", "0%"] }}
+                      transition={{ duration: 1.5, repeat: Infinity, ease: "linear" }}
+                    />
+                  </div>
                   <span>Processing...</span>
                 </motion.div>
               ) : (
@@ -171,7 +177,9 @@ export default function Home() {
                   exit={{ opacity: 0, scale: 0.8 }}
                   className="flex items-center gap-2"
                 >
-                  <Sparkles size={18} />
+                  <motion.div animate={{ rotate: 360 }} transition={{ duration: 4, repeat: Infinity, ease: "linear" }}>
+                    <Cpu size={18} />
+                  </motion.div>
                   <span>Process Audit</span>
                 </motion.div>
               )}
@@ -278,11 +286,11 @@ export default function Home() {
       </div>
 
       <motion.div 
-        className="flex-1 bg-white/70 backdrop-blur-md rounded-2xl border border-white/50 shadow-xl overflow-hidden relative group min-h-[300px]"
-        whileHover={{ boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.15)" }}
+        className="flex-1 bg-white/70 backdrop-blur-xl rounded-2xl border border-white/80 shadow-xl overflow-hidden relative group min-h-[300px]"
+        whileHover={{ boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.08)" }}
         transition={{ duration: 0.3 }}
       >
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-50/40 to-purple-50/40 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+        <div className="absolute inset-0 bg-gradient-to-br from-cyan-50/40 to-blue-50/40 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
         
         <textarea
           value={activeAuditText}
@@ -346,9 +354,9 @@ export default function Home() {
                 <motion.button
                   onClick={() => handleProcess(true, refinementText)}
                   disabled={isLoading || !refinementText.trim()}
-                  className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-indigo-600 text-white font-bold shadow-md hover:bg-indigo-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-                  whileHover={!isLoading && refinementText.trim() ? { scale: 1.02 } : {}}
-                  whileTap={!isLoading && refinementText.trim() ? { scale: 0.98 } : {}}
+                  className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold shadow-lg shadow-cyan-500/30 hover:shadow-cyan-500/50 transition-all disabled:opacity-50 disabled:cursor-not-allowed border border-cyan-400/30"
+                  whileHover={!isLoading && refinementText.trim() ? { scale: 1.03 } : {}}
+                  whileTap={!isLoading && refinementText.trim() ? { scale: 0.97 } : {}}
                 >
                   <Send size={18} className={isLoading ? "animate-pulse" : ""} />
                   Apply Corrections
