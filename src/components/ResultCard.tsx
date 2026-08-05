@@ -51,14 +51,14 @@ export function ResultCard({ result, format, onRegenerate, isLoading }: ResultCa
 
   const itemVariants: Variants = {
     hidden: { opacity: 0, y: 20 },
-    visible: { 
+    visible: {
       opacity: 1, y: 0,
       transition: { type: "spring", stiffness: 300, damping: 24 }
     }
   };
 
   return (
-    <motion.div 
+    <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       className="bg-white/80 backdrop-blur-xl rounded-2xl border border-white/80 shadow-xl overflow-hidden mb-12"
@@ -74,9 +74,9 @@ export function ResultCard({ result, format, onRegenerate, isLoading }: ResultCa
             </span>
           </div>
         </div>
-        
+
         {/* Trust Indicator */}
-        <motion.div 
+        <motion.div
           className={`flex items-center gap-2 px-4 py-2 rounded-xl border ${confidenceColor}`}
           animate={confidenceAnimation}
         >
@@ -88,7 +88,7 @@ export function ResultCard({ result, format, onRegenerate, isLoading }: ResultCa
         </motion.div>
       </div>
 
-      <motion.div 
+      <motion.div
         variants={containerVariants}
         initial="hidden"
         animate="visible"
@@ -127,11 +127,10 @@ export function ResultCard({ result, format, onRegenerate, isLoading }: ResultCa
                   <motion.button
                     key={idx}
                     onClick={() => toggleCheck(idx)}
-                    className={`w-full flex items-start gap-3 p-4 rounded-xl border transition-all text-left ${
-                      isChecked 
-                        ? 'bg-emerald-50/50 border-emerald-200 opacity-70' 
-                        : 'bg-white/80 border-gray-200 hover:border-cyan-300 hover:shadow-md'
-                    }`}
+                    className={`w-full flex items-start gap-3 p-4 rounded-xl border transition-all text-left ${isChecked
+                      ? 'bg-emerald-50/50 border-emerald-200 opacity-70'
+                      : 'bg-white/80 border-gray-200 hover:border-cyan-300 hover:shadow-md'
+                      }`}
                     whileHover={{ scale: 1.01 }}
                     whileTap={{ scale: 0.98 }}
                   >
@@ -154,7 +153,7 @@ export function ResultCard({ result, format, onRegenerate, isLoading }: ResultCa
 
         {/* Developer Controls */}
         <div className="pt-6 border-t border-gray-100 flex flex-col sm:flex-row gap-4 justify-between items-center">
-          <button 
+          <button
             onClick={() => setShowRaw(!showRaw)}
             className="flex items-center gap-2 text-sm font-semibold text-gray-500 hover:text-gray-800 transition-colors"
           >
