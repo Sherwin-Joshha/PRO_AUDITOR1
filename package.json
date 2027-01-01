@@ -1,0 +1,44 @@
+{
+  "name": "pro-auditor",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "predev": "node -e \"try{const fs=require('fs');if(!fs.existsSync('.next-dev/lock')){fs.rmSync('.next-dev',{recursive:true,force:true})}}catch{}\"",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "@clerk/nextjs": "^7.6.4",
+    "@libsql/client": "^0.17.4",
+    "docx": "^9.7.1",
+    "drizzle-orm": "^0.45.2",
+    "file-saver": "^2.0.5",
+    "framer-motion": "^12.43.0",
+    "jspdf": "^4.2.1",
+    "lucide-react": "^1.28.0",
+    "mermaid": "^12.4.1",
+    "next": "^16.2.12",
+    "openai": "^7.4.0",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "zod": "^4.4.3",
+    "zustand": "^5.0.14"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.3",
+    "@types/file-saver": "^2.0.7",
+    "@types/node": "^20.19.43",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.4",
+    "dotenv": "^17.4.2",
+    "drizzle-kit": "^0.31.10",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.2.12",
+    "postcss": "^8.5.25",
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.23.9",
+    "typescript": "^5.9.3"
+  }
+}
